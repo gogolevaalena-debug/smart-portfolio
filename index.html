@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <!-- кодировка и адаптивность -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- заголовок вкладки -->
+  <title>Умное портфолио</title>
+
+  <!-- подключаем CSS-файл со стилями -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ШАПКА сайта -->
+  <header class="header">
+    <div class="container header__inner">
+      <div>
+        <h1 class="title">Умное портфолио</h1>
+        <p class="subtitle">
+          Фильтрация проектов по технологиям и сложности + сохранение настроек
+        </p>
+      </div>
+
+      <!-- кнопка сброса фильтров -->
+      <button id="resetBtn" class="btn btn--ghost" type="button">
+        Сбросить фильтры
+      </button>
+    </div>
+  </header>
+
+  <!-- ОСНОВНАЯ ЧАСТЬ -->
+  <main class="container">
+
+    <!-- Блок с фильтрами -->
+    <section class="panel" aria-label="Фильтры">
+
+      <!-- Верхняя строка: поиск + сложность + сортировка -->
+      <div class="panel__row">
+
+        <div class="field">
+          <label class="label" for="searchInput">Поиск</label>
+          <input
+            id="searchInput"
+            class="input"
+            type="text"
+            placeholder="Например: лендинг, магазин..."
+          />
+        </div>
+
+        <div class="field">
+          <label class="label" for="difficultySelect">Сложность</label>
+          <select id="difficultySelect" class="select">
+            <option value="all">Все</option>
+            <option value="easy">Лёгкая</option>
+            <option value="medium">Средняя</option>
+            <option value="hard">Сложная</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="label" for="sortSelect">Сортировка</label>
+          <select id="sortSelect" class="select">
+            <option value="new">Сначала новые</option>
+            <option value="old">Сначала старые</option>
+            <option value="title">По названию A→Я</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Ниже: фильтр по технологиям (чекбоксы). -->
+      <!-- Здесь мы НЕ пишем чекбоксы руками: JS создаст их сам -->
+      <div class="panel__tags">
+        <p class="label">Технологии (можно выбрать несколько):</p>
+        <div id="techList" class="chips"></div>
+      </div>
+    </section>
+
+    <!-- Блок “сколько найдено” + показ активных фильтров -->
+    <section class="summary" aria-label="Результаты">
+      <div>
+        <strong id="resultCount">0</strong> проектов найдено
+      </div>
+      <div class="muted" id="activeFiltersText"></div>
+    </section>
+
+    <!-- Сюда JS будет выводить карточки проектов -->
+    <section aria-label="Список проектов">
+      <div id="cards" class="grid"></div>
+
+      <!-- Этот блок показываем, если ничего не найдено -->
+      <div id="empty" class="empty hidden">
+        <h2>Ничего не найдено</h2>
+        <p>Попробуй убрать часть фильтров или изменить поиск.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ПОДВАЛ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© Умное портфолио</span>
+      <span class="muted">Гоголева А.В. 5-МЗ-5</span>
+    </div>
+  </footer>
+
+  <!-- подключаем JS-файл (важно: в конце body) -->
+  <script src="app.js"></script>
+</body>
+</html>
