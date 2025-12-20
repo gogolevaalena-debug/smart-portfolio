@@ -1,11 +1,11 @@
 :root {
-  /* СВЕТЛАЯ ФИОЛЕТОВАЯ ПАЛИТРА */
-  --bg: #f4f1ff;                 /* общий фон */
-  --card: #ffffff;               /* карточки */
-  --text: #2c2543;               /* основной текст */
-  --muted: #6f6790;              /* вторичный текст */
-  --line: rgba(60,40,120,0.15);  /* границы */
-  --accent: #8b6cff;             /* фиолетовый акцент */
+ 
+  --bg: #f4f1ff;                
+  --card: #ffffff;               
+  --text: #2c2543;               
+  --muted: #6f6790;              
+  --line: rgba(60,40,120,0.15);  
+  --accent: #8b6cff;            
 }
 
 * { box-sizing: border-box; }
@@ -26,7 +26,7 @@ body {
   padding: 16px;
 }
 
-/* ===== HEADER ===== */
+
 .header {
   border-bottom: 1px solid var(--line);
   position: sticky;
@@ -53,7 +53,7 @@ body {
   color: var(--muted);
 }
 
-/* ===== FILTER PANEL ===== */
+/* фильтр панель */
 .panel {
   margin-top: 18px;
   padding: 16px;
@@ -104,7 +104,7 @@ body {
   border-color: var(--accent);
 }
 
-/* ===== TECHNOLOGY CHIPS ===== */
+/* чипы */
 .panel__tags {
   margin-top: 12px;
 }
@@ -132,7 +132,7 @@ body {
   accent-color: var(--accent);
 }
 
-/* ===== SUMMARY ===== */
+
 .summary {
   display: flex;
   align-items: center;
@@ -145,7 +145,7 @@ body {
   color: var(--muted);
 }
 
-/* ===== CARDS GRID ===== */
+/* карточки */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -215,7 +215,7 @@ body {
   background: #f3f0ff;
 }
 
-/* ===== BUTTONS ===== */
+/* кнопки */
 .btn {
   border: 1px solid var(--accent);
   background: rgba(139,108,255,0.15);
@@ -242,7 +242,7 @@ body {
   display: none;
 }
 
-/* ===== FOOTER ===== */
+/* подвал */
 .footer {
   border-top: 1px solid var(--line);
   margin-top: 28px;
@@ -254,3 +254,4 @@ body {
   justify-content: space-between;
   padding: 18px 16px;
 }
+
