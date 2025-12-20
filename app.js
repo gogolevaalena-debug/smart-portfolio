@@ -1,17 +1,5 @@
 /*
   УМНОЕ ПОРТФОЛИО
-  Что умеет:
-  1) показывает список проектов (карточки)
-  2) фильтрует по сложности
-  3) фильтрует по технологиям (можно выбрать несколько)
-  4) делает поиск по названию/описанию
-  5) сортирует
-  6) сохраняет выбранные фильтры в localStorage
-*/
-
-/* ===== 1) ДАННЫЕ: список проектов (как "база") =====
-   Здесь мы просто описываем проекты.
-   Позже ты заменишь на свои реальные.
 */
 const PROJECTS = [
   {
@@ -19,8 +7,8 @@ const PROJECTS = [
     title: "Лендинг для кофейни",
     desc: "Адаптивная страница с кнопкой заказа и формой обратной связи.",
     year: 2025,
-    difficulty: "easy",                 // easy / medium / hard
-    tech: ["HTML", "CSS", "JS"]         // технологии проекта
+    difficulty: "easy",                 
+    tech: ["HTML", "CSS", "JS"]        
   },
   {
     id: "p2",
@@ -56,22 +44,20 @@ const PROJECTS = [
   }
 ];
 
-/* ===== 2) НАСТРОЙКИ ДЛЯ localStorage =====
-   localStorage — память браузера (ключ -> значение).
-   Мы сохраняем выбранные фильтры, чтобы после обновления страницы всё осталось.
+/* 2) НАСТРОЙКИ ДЛЯ localStorage 
+
 */
 const STORAGE_KEY = "smartPortfolioFilters.v1";
 
 /* Состояние по умолчанию (если пользователь ещё ничего не выбирал) */
 const DEFAULT_STATE = {
-  search: "",          // строка поиска
-  difficulty: "all",   // all / easy / medium / hard
-  sort: "new",         // new / old / title
-  techSelected: []     // выбранные технологии, например ["JS", "DOM"]
+  search: "",         
+  difficulty: "all",   
+  sort: "new",        
+  techSelected: []     
 };
 
-/* ===== 3) ДОСТАЁМ ЭЛЕМЕНТЫ СО СТРАНИЦЫ (DOM) =====
-   В HTML у нас есть элементы с id. Здесь мы получаем к ним доступ.
+/*  3) ДОСТАЁМ ЭЛЕМЕНТЫ СО СТРАНИЦЫ (DOM) 
 */
 const cardsEl = document.getElementById("cards");
 const emptyEl = document.getElementById("empty");
@@ -84,9 +70,9 @@ const sortSelect = document.getElementById("sortSelect");
 const techList = document.getElementById("techList");
 const resetBtn = document.getElementById("resetBtn");
 
-/* ===== 4) ФУНКЦИИ ДЛЯ СОХРАНЕНИЯ/ЗАГРУЗКИ СОСТОЯНИЯ ===== */
+/*  4) ФУНКЦИИ ДЛЯ СОХРАНЕНИЯ/ЗАГРУЗКИ СОСТОЯНИЯ  */
 
-/* Загружаем сохранённые фильтры из localStorage */
+
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -94,7 +80,7 @@ function loadState() {
 
     const parsed = JSON.parse(raw);
 
-    // "защита от ошибок": проверяем данные
+    //  проверяем данные
     return {
       search: typeof parsed.search === "string" ? parsed.search : "",
       difficulty: ["all", "easy", "medium", "hard"].includes(parsed.difficulty) ? parsed.difficulty : "all",
@@ -102,7 +88,7 @@ function loadState() {
       techSelected: Array.isArray(parsed.techSelected) ? parsed.techSelected : []
     };
   } catch {
-    // если что-то сломано в localStorage — возвращаем стандарт
+    
     return { ...DEFAULT_STATE };
   }
 }
@@ -112,16 +98,16 @@ function saveState(state) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
-/* ===== 5) ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ (для фильтрации/сортировки) ===== */
+/*  5) ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ (для фильтрации/сортировки) */
 
-/* Собираем все технологии из всех проектов (чтобы создать чекбоксы) */
+
 function getAllTech(projects) {
   const set = new Set();
   projects.forEach(p => p.tech.forEach(t => set.add(t)));
   return Array.from(set).sort((a, b) => a.localeCompare(b, "ru"));
 }
 
-/* Читаемое название сложности (для карточек) */
+
 function difficultyLabel(value) {
   if (value === "easy") return "Лёгкая";
   if (value === "medium") return "Средняя";
@@ -129,9 +115,9 @@ function difficultyLabel(value) {
   return "Все";
 }
 
-/* Сортировка списка проектов */
+
 function sortProjects(list, sortValue) {
-  const copy = [...list]; // создаём копию, чтобы не портить исходник
+  const copy = [...list]; 
 
   if (sortValue === "title") {
     copy.sort((a, b) => a.title.localeCompare(b.title, "ru"));
@@ -143,14 +129,14 @@ function sortProjects(list, sortValue) {
     return copy;
   }
 
-  // sortValue === "new"
+ 
   copy.sort((a, b) => b.year - a.year);
   return copy;
 }
 
 /* Проверка: подходит ли проект под строку поиска */
 function matchesSearch(project, q) {
-  if (!q) return true; // если поиска нет — подходит всё
+  if (!q) return true; 
   const text = (project.title + " " + project.desc).toLowerCase();
   return text.includes(q.toLowerCase().trim());
 }
@@ -162,7 +148,6 @@ function matchesDifficulty(project, diff) {
 }
 
 /* Проверка: подходит ли проект под выбранные технологии
-   Мы сделали правило: проект подходит, если содержит ВСЕ выбранные технологии.
 */
 function matchesTech(project, selected) {
   if (!selected.length) return true;
@@ -171,15 +156,15 @@ function matchesTech(project, selected) {
 
 /* ===== 6) ОТРИСОВКА (рендер) интерфейса ===== */
 
-/* Создаём чекбоксы технологий (динамически) */
+
 function renderTechChips(allTech, state) {
   techList.innerHTML = "";
 
   allTech.forEach(tech => {
-    // делаем id без пробелов
+
     const id = `tech_${tech.replace(/\s+/g, "_")}`;
 
-    // label-чип
+
     const label = document.createElement("label");
     label.className = "chip";
     label.setAttribute("for", id);
@@ -207,7 +192,7 @@ function renderTechChips(allTech, state) {
       }
 
       saveState(state);
-      render(state); // обновляем карточки
+      render(state); 
     });
   });
 }
@@ -251,7 +236,7 @@ function renderCards(projects) {
   });
 }
 
-/* Пишем текст “какие фильтры сейчас включены” */
+/* “какие фильтры сейчас включены” */
 function renderActiveFiltersText(state) {
   const parts = [];
 
@@ -264,63 +249,63 @@ function renderActiveFiltersText(state) {
     : "Фильтры не выбраны";
 }
 
-/* Главная функция: применить фильтры -> отсортировать -> показать */
+/* Главная функция */
 function render(state) {
-  // 1) фильтруем
+ 
   const filtered = PROJECTS
     .filter(p => matchesSearch(p, state.search))
     .filter(p => matchesDifficulty(p, state.difficulty))
     .filter(p => matchesTech(p, state.techSelected));
 
-  // 2) сортируем
+  
   const sorted = sortProjects(filtered, state.sort);
 
-  // 3) обновляем счётчик + текст
+  //  обновляем счётчик + текст
   resultCountEl.textContent = String(sorted.length);
   renderActiveFiltersText(state);
 
-  // 4) показываем “пусто”, если ничего не найдено
+  // показываем “пусто”, если ничего не найдено
   if (sorted.length === 0) emptyEl.classList.remove("hidden");
   else emptyEl.classList.add("hidden");
 
-  // 5) рисуем карточки
+  
   renderCards(sorted);
 }
 
-/* ===== 7) ЗАПУСК ПРОГРАММЫ (инициализация) ===== */
+/* ЗАПУСК ПРОГРАММЫ */
 
-// 1) читаем сохранённые фильтры
+
 const state = loadState();
 
-// 2) переносим состояние в поля (чтобы пользователь видел, что сохранено)
+
 searchInput.value = state.search;
 difficultySelect.value = state.difficulty;
 sortSelect.value = state.sort;
 
-// 3) рисуем чекбоксы технологий
+
 const allTech = getAllTech(PROJECTS);
 renderTechChips(allTech, state);
 
-// 4) рисуем карточки
+
 render(state);
 
-/* ===== 8) СЛУШАЕМ ДЕЙСТВИЯ ПОЛЬЗОВАТЕЛЯ (events) ===== */
+/* СЛУШАЕМ ДЕЙСТВИЯ ПОЛЬЗОВАТЕЛЯ */
 
-// пользователь вводит поиск
+
 searchInput.addEventListener("input", () => {
   state.search = searchInput.value;
   saveState(state);
   render(state);
 });
 
-// меняет сложность
+
 difficultySelect.addEventListener("change", () => {
   state.difficulty = difficultySelect.value;
   saveState(state);
   render(state);
 });
 
-// меняет сортировку
+
 sortSelect.addEventListener("change", () => {
   state.sort = sortSelect.value;
   saveState(state);
@@ -337,14 +322,15 @@ resetBtn.addEventListener("click", () => {
 
   saveState(state);
 
-  // обновляем поля
+
   searchInput.value = state.search;
   difficultySelect.value = state.difficulty;
   sortSelect.value = state.sort;
 
-  // заново рисуем чекбоксы (чтобы снять галочки)
+
   renderTechChips(allTech, state);
 
-  // обновляем список
+  
   render(state);
 });
+
