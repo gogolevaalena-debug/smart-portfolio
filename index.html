@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <!-- кодировка и адаптивность -->
+  
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- заголовок вкладки -->
+  
   <title>Умное портфолио</title>
 
-  <!-- подключаем CSS-файл со стилями -->
+  
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-  <!-- ШАПКА сайта -->
+
   <header class="header">
     <div class="container header__inner">
       <div>
@@ -23,7 +23,7 @@
         </p>
       </div>
 
-      <!-- кнопка сброса фильтров -->
+    
       <button id="resetBtn" class="btn btn--ghost" type="button">
         Сбросить фильтры
       </button>
@@ -33,10 +33,10 @@
   <!-- ОСНОВНАЯ ЧАСТЬ -->
   <main class="container">
 
-    <!-- Блок с фильтрами -->
+
     <section class="panel" aria-label="Фильтры">
 
-      <!-- Верхняя строка: поиск + сложность + сортировка -->
+
       <div class="panel__row">
 
         <div class="field">
@@ -69,8 +69,8 @@
         </div>
       </div>
 
-      <!-- Ниже: фильтр по технологиям (чекбоксы). -->
-      <!-- Здесь мы НЕ пишем чекбоксы руками: JS создаст их сам -->
+      <!-- фильтр по технологиям  -->
+
       <div class="panel__tags">
         <p class="label">Технологии (можно выбрать несколько):</p>
         <div id="techList" class="chips"></div>
@@ -85,11 +85,11 @@
       <div class="muted" id="activeFiltersText"></div>
     </section>
 
-    <!-- Сюда JS будет выводить карточки проектов -->
+    <!-- карточки проектов -->
     <section aria-label="Список проектов">
       <div id="cards" class="grid"></div>
 
-      <!-- Этот блок показываем, если ничего не найдено -->
+      <!--  если ничего не найдено -->
       <div id="empty" class="empty hidden">
         <h2>Ничего не найдено</h2>
         <p>Попробуй убрать часть фильтров или изменить поиск.</p>
@@ -105,7 +105,8 @@
     </div>
   </footer>
 
-  <!-- подключаем JS-файл (важно: в конце body) -->
+  
   <script src="app.js"></script>
 </body>
 </html>
+
